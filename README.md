@@ -86,43 +86,7 @@ The extension uses browser.storage.local with these keys:
 
 ## Notes
 
+- Most of the js is vibe coded. I do know javascript and how to read it, but I don't write it often.
+- You need to click the button 3 times for some reason
 - If auto-generate is disabled, text is still prefilled on the voice-generator page.
 - If an MP3 cannot be detected after generation, the popup Save current audio action can capture it from the active page.
-
-## Release with GitHub Actions
-
-This project includes a release workflow at [.github/workflows/release.yml](../.github/workflows/release.yml).
-
-When you push a tag that starts with `v` (for example `v1.0.1`), the workflow will:
-
-- Sign the extension using AMO credentials via `web-ext sign`.
-- Copy the signed `.xpi` to a stable filename in `dist/selection-to-voice-generator.xpi`.
-- Create a GitHub Release and upload that XPI file as a release asset.
-
-### One-time setup
-
-1. Create AMO API credentials in your Mozilla Add-ons developer account.
-2. In your GitHub repository, open Settings > Secrets and variables > Actions.
-3. Add these repository secrets:
-- `AMO_JWT_ISSUER`: your AMO JWT issuer/key.
-- `AMO_JWT_SECRET`: your AMO JWT secret.
-4. Ensure Actions are enabled for the repository.
-
-### Release steps
-
-1. Update `version` in [manifest.json](../manifest.json).
-2. Commit and push your changes to your main branch.
-3. Create and push a version tag:
-
-```bash
-git tag v1.0.1
-git push origin v1.0.1
-```
-
-4. Wait for the workflow run to finish in the Actions tab.
-5. Download the signed XPI from the created GitHub Release.
-
-### Notes about AMO signing
-
-- The workflow uses the `unlisted` channel for signing.
-- If signing fails, verify that the API credentials are correct and that your add-on is configured properly in AMO.
