@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Selection to Voice Generator",
+  "version": "1.0.0",
+  "description": "Send selected text to Voice Generator and manage generated audio.",
+  "permissions": ["contextMenus", "tabs", "storage", "scripting", "activeTab"],
+  "host_permissions": [
+    "http://thinkpad-server:13378/*",
+    "https://voice-generator.com/*",
+    "https://*.voice-generator.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://voice-generator.com/*",
+        "https://*.voice-generator.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "favicon.png",
+    "96": "favicon.png",
+    "128": "favicon.png"
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_title": "Voice Generator",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "favicon.png",
+      "96": "favicon.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "podcast-workflow@example.com"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Generator</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <h1>Selection History</h1>
+        <div class="header-actions">
+          <button
+            id="settings-toggle"
+            class="settings-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="settings-panel"
+          >
+            Settings
+          </button>
+          <button id="clear-all" class="clear-btn" type="button">
+            Clear all
+          </button>
+        </div>
+      </header>
+
+      <section
+        id="settings-panel"
+        class="controls"
+        aria-label="Automation settings"
+        hidden
+      >
+        <h2 class="settings-title">General</h2>
+        <label class="toggle-row" for="auto-generate-toggle">
+          <span class="toggle-label">Auto generate</span>
+          <input
+            id="auto-generate-toggle"
+            class="toggle-input"
+            type="checkbox"
+          />
+        </label>
+        <label class="toggle-row" for="theme-toggle">
+          <span class="toggle-label">Dark mode</span>
+          <input id="theme-toggle" class="toggle-input" type="checkbox" />
+        </label>
+
+        <h2 class="settings-title">Audiobookshelf</h2>
+        <label class="toggle-row" for="abs-enabled-toggle">
+          <span class="toggle-label">Upload to Audiobookshelf</span>
+          <input id="abs-enabled-toggle" class="toggle-input" type="checkbox" />
+        </label>
+
+        <label class="field-label" for="abs-server-url">Server URL</label>
+        <input
+          id="abs-server-url"
+          class="text-input"
+          type="url"
+          placeholder="http://thinkpad-server:13378"
+        />
+
+        <label class="field-label" for="abs-api-token">API token</label>
+        <input
+          id="abs-api-token"
+          class="text-input"
+          type="password"
+          placeholder="Paste API token"
+        />
+
+        <label class="field-label" for="abs-publish-title">Publish title</label>
+        <input
+          id="abs-publish-title"
+          class="text-input"
+          type="text"
+          placeholder="voice-generator"
+        />
+
+        <div class="destinations-header">
+          <span class="field-label">Upload destination</span>
+          <button
+            id="abs-refresh-destinations"
+            class="settings-action-btn"
+            type="button"
+          >
+            Refresh
+          </button>
+        </div>
+
+        <label class="field-label" for="abs-library-select">Library</label>
+        <select id="abs-library-select" class="text-input"></select>
+
+        <label class="field-label" for="abs-folder-select">Folder</label>
+        <select id="abs-folder-select" class="text-input"></select>
+
+        <p class="settings-note">
+          Selected destination is used for direct publish.
+        </p>
+
+        <div class="abs-actions">
+          <button
+            id="abs-test-connection"
+            class="settings-action-btn"
+            type="button"
+          >
+            Test connection
+          </button>
+          <span
+            id="abs-connection-status"
+            class="connection-status"
+            aria-live="polite"
+          ></span>
+        </div>
+      </section>
+
+      <p id="empty" class="empty">No previous texts yet.</p>
+      <ul id="history-list" class="history-list" aria-live="polite"></ul>
+
+      <section class="mp3-section" aria-label="Generated MP3 files">
+        <h2 class="section-title">Generated MP3s</h2>
+        <div class="mp3-toolbar">
+          <button
+            id="download-current-audio"
+            class="download-btn"
+            type="button"
+          >
+            Save current audio
+          </button>
+          <span
+            id="mp3-action-status"
+            class="connection-status"
+            aria-live="polite"
+          ></span>
+        </div>
+        <p id="mp3-empty" class="empty">No generated MP3 files yet.</p>
+        <ul id="mp3-list" class="history-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
