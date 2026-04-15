@@ -8,7 +8,7 @@ const AUTO_GENERATE_KEY = "autoGenerate";
 const ABS_SETTINGS_KEY = "audiobookshelfSettings";
 const DEFAULT_ABS_SETTINGS = {
   enabled: false,
-  serverUrl: "http://thinkpad-server:13378",
+  serverUrl: "http://abs-server:13378",
   apiToken: "",
   publishTitle: "voice-generator",
   libraryId: "",

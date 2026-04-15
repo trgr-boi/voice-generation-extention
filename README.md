@@ -21,16 +21,6 @@ Selection to Voice Generator is a browser extension that turns selected text int
 
 See architecture details in [docs/architecture.md](architecture.md).
 
-## Project structure
-
-- [manifest.json](../manifest.json): extension manifest, permissions, content script registration.
-- [background.js](../background.js): orchestration, storage, Audiobookshelf API flows.
-- [content.js](../content.js): page automation on voice-generator.com and MP3 capture.
-- [popup.html](../popup.html): popup UI markup.
-- [popup.css](../popup.css): popup styling.
-- [popup.js](../popup.js): popup behavior, history rendering, settings, publish actions.
-- [docs/architecture.md](architecture.md): runtime responsibilities and storage keys.
-
 ## Setup (development)
 
 1. Open your browser extension debugging page.
@@ -41,7 +31,7 @@ See architecture details in [docs/architecture.md](architecture.md).
 ## Usage
 
 1. Select text on any page.
-2. Right-click and choose send to voice gen.
+2. Right-click and choose "send to voice gen".
 3. The extension opens voice-generator.com and starts the workflow.
 4. Open the popup to:
 
