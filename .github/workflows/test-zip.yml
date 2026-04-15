@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - main
-    tags:
-      - "v*"
   pull_request:
   workflow_dispatch:
 
@@ -23,7 +21,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install web-ext
         run: npm install --global web-ext
@@ -43,7 +41,7 @@ jobs:
       - name: Upload test ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: extension-test-zip
+          name: extension-dev-zip
           path: dist/selection-to-voice-generator-test.zip
           if-no-files-found: error
 

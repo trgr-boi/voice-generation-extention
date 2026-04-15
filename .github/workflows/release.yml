@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install web-ext
         run: npm install --global web-ext
@@ -30,6 +30,34 @@ jobs:
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
           set -euo pipefail
+
+          if [[ -z "${AMO_JWT_ISSUER:-}" || -z "${AMO_JWT_SECRET:-}" ]]; then
+            echo "AMO_JWT_ISSUER and AMO_JWT_SECRET must both be set as repository secrets." >&2
+            exit 1
+          fi
+
+          # Normalize credentials in case copied secrets include trailing newlines.
+          AMO_JWT_ISSUER="$(printf '%s' "$AMO_JWT_ISSUER" | tr -d '\r\n' | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')"
+          AMO_JWT_SECRET="$(printf '%s' "$AMO_JWT_SECRET" | tr -d '\r\n' | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')"
+
+          # Strip accidental surrounding quotes if secrets were pasted with quotes.
+          if [[ "$AMO_JWT_ISSUER" == \"*\" && "$AMO_JWT_ISSUER" == *\" ]]; then
+            AMO_JWT_ISSUER="${AMO_JWT_ISSUER:1:${#AMO_JWT_ISSUER}-2}"
+          fi
+          if [[ "$AMO_JWT_ISSUER" == \'*\' && "$AMO_JWT_ISSUER" == *\' ]]; then
+            AMO_JWT_ISSUER="${AMO_JWT_ISSUER:1:${#AMO_JWT_ISSUER}-2}"
+          fi
+
+          if [[ "$AMO_JWT_SECRET" == \"*\" && "$AMO_JWT_SECRET" == *\" ]]; then
+            AMO_JWT_SECRET="${AMO_JWT_SECRET:1:${#AMO_JWT_SECRET}-2}"
+          fi
+          if [[ "$AMO_JWT_SECRET" == \'*\' && "$AMO_JWT_SECRET" == *\' ]]; then
+            AMO_JWT_SECRET="${AMO_JWT_SECRET:1:${#AMO_JWT_SECRET}-2}"
+          fi
+
+          # Safe diagnostics for auth troubleshooting.
+          echo "AMO_JWT_ISSUER length: ${#AMO_JWT_ISSUER}"
+          echo "AMO_JWT_SECRET length: ${#AMO_JWT_SECRET}"
 
           mkdir -p dist
 
