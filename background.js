@@ -37,7 +37,10 @@ class BackgroundMessageController {
         case MESSAGE_TYPES.absTestConnection:
           return await testAudiobookshelfConnection(message.settings);
         case MESSAGE_TYPES.absFetchDestinations:
-          return await fetchAudiobookshelfDestinations(message.settings);
+          return await fetchAudiobookshelfDestinations(
+            message.settings,
+            message.options,
+          );
         case MESSAGE_TYPES.storeGeneratedMp3: {
           const result = await addGeneratedMp3(message.entry);
           return { ok: true, ...result };
@@ -520,8 +523,9 @@ class AudiobookshelfConnectionService {
     return { ok: false, error: statusLabel };
   }
 
-  async fetchDestinations(rawSettings) {
+  async fetchDestinations(rawSettings, options = {}) {
     const settings = normalizeAbsSettings(rawSettings);
+    const allowBridge = options.allowBridge !== false;
     if (!settings.serverUrl) {
       return { ok: false, error: "Missing server URL" };
     }
@@ -535,6 +539,10 @@ class AudiobookshelfConnectionService {
         ok: true,
         libraries: normalizeDestinationLibraries(direct.data),
       };
+    }
+
+    if (!allowBridge) {
+      return { ok: false, error: direct.error || "Failed" };
     }
 
     const bridge = await fetchAudiobookshelfJsonViaTab(
@@ -642,8 +650,8 @@ async function testAudiobookshelfConnection(rawSettings) {
   return absConnectionService.testConnection(rawSettings);
 }
 
-async function fetchAudiobookshelfDestinations(rawSettings) {
-  return absConnectionService.fetchDestinations(rawSettings);
+async function fetchAudiobookshelfDestinations(rawSettings, options) {
+  return absConnectionService.fetchDestinations(rawSettings, options);
 }
 
 async function fetchAudiobookshelfJson(settings, path) {

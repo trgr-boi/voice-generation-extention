@@ -87,6 +87,7 @@ async function initializeAudiobookshelfSettings() {
     selectedLibraryId: settings.libraryId,
     selectedFolderId: settings.folderId,
     silent: true,
+    allowBridge: false,
   });
 
   absEnabledToggle.addEventListener("change", persistAudiobookshelfSettings);
@@ -148,6 +149,7 @@ async function refreshDestinations(options = {}) {
       ? options.selectedFolderId
       : absFolderSelect.value;
   const silent = Boolean(options.silent);
+  const allowBridge = options.allowBridge !== false;
 
   const settings = getAudiobookshelfFormSettings();
 
@@ -166,6 +168,7 @@ async function refreshDestinations(options = {}) {
   const response = await browser.runtime.sendMessage({
     type: "ABS_FETCH_DESTINATIONS",
     settings,
+    options: { allowBridge },
   });
 
   if (!response || !response.ok) {
